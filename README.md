@@ -1,8 +1,8 @@
 # 🎯 pi-goal — Goal Mode for the Pi Coding Agent
 
-[![npm](https://img.shields.io/npm/v/@narumitw/pi-goal)](https://www.npmjs.com/package/@narumitw/pi-goal) [![Pi extension](https://img.shields.io/badge/Pi-extension-blue)](https://pi.dev) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@xbear/pi-goal)](https://www.npmjs.com/package/@xbear/pi-goal) [![Pi extension](https://img.shields.io/badge/Pi-extension-blue)](https://pi.dev) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-`@narumitw/pi-goal` is a native [Pi coding agent](https://pi.dev) extension that adds session-scoped `/goal` commands and a `goal_complete({ goal_id, summary })` tool for autonomous, verifiable task completion.
+`@xbear/pi-goal` is a native [Pi coding agent](https://pi.dev) extension that adds session-scoped `/goal` commands and a `goal_complete({ goal_id, summary })` tool for autonomous, verifiable task completion.
 
 Goal mode uses Codex-like persistence instructions and keeps sending guarded continuation messages until the agent calls `goal_complete`, the user pauses or clears the goal, an interrupt/error pauses the goal, or an optional token budget is reached.
 
@@ -28,13 +28,13 @@ Goal mode uses Codex-like persistence instructions and keeps sending guarded con
 ## 📦 Install
 
 ```bash
-pi install npm:@narumitw/pi-goal
+pi install npm:@xbear/pi-goal
 ```
 
 Try without installing permanently:
 
 ```bash
-pi -e npm:@narumitw/pi-goal
+pi -e npm:@xbear/pi-goal
 ```
 
 Try this package locally from the repository root:
