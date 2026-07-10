@@ -4,11 +4,14 @@
 
 `@xbear/pi-goal` is a native [Pi coding agent](https://pi.dev) extension that adds session-scoped `/goal` commands and a `goal_complete({ goal_id, summary })` tool for autonomous, verifiable task completion.
 
+> This is a fork of [`@narumitw/pi-goal`](https://github.com/narumiruna/pi-extensions) that adds **print-mode (non-interactive `pi -p`) support** — `/goal` now works both interactively (tui) and from the command line (`pi -p "/goal ..."`). See [Print mode](#-print-mode-non-interactive--pi--p) below.
+
 Goal mode uses Codex-like persistence instructions and keeps sending guarded continuation messages until the agent calls `goal_complete`, the user pauses or clears the goal, an interrupt/error pauses the goal, or an optional token budget is reached.
 
 ## ✨ Features
 
 - Adds `/goal <goal_to_complete>` to start goal mode, with confirmation before replacing an existing goal.
+- Works in both interactive (tui) and non-interactive print/json mode — drive a goal to completion from the CLI with `pi -p "/goal ..."`.
 - Bare `/goal` shows the current goal summary.
 - Keeps advanced goal management inside `/goal` subcommands: `pause`, `resume`, `clear`, and `edit`.
 - Exposes only one top-level command: `/goal`.
@@ -37,10 +40,18 @@ Try without installing permanently:
 pi -e npm:@xbear/pi-goal
 ```
 
-Try this package locally from the repository root:
+Install from git (no npm account needed):
 
 ```bash
-pi -e ./extensions/pi-goal
+pi install git:github.com/xbeark/pi-goal
+# or
+pi install https://github.com/xbeark/pi-goal
+```
+
+Try locally without installing permanently (from a clone of this repo):
+
+```bash
+pi -e .
 ```
 
 ## 🚀 Commands
@@ -114,9 +125,11 @@ On user pause, abort, or non-retryable error, `pi-goal` pauses the goal, aborts 
 ## 🗂️ Package layout
 
 ```txt
-extensions/pi-goal/
+pi-goal/
 ├── src/
 │   └── goal.ts
+├── test/
+│   └── goal.test.ts
 ├── README.md
 ├── LICENSE
 ├── tsconfig.json
